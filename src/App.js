@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import LCMDashboard from "./LCMDashboard.js"; // ← .js 확장자 필수 (ESM)
 
-function App() {
+export default function App() {
+  const role = process.env.REACT_APP_ROLE || 'viewer';
+  const isAdmin = role === 'admin';
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="p-4">
+      <header className="flex items-center gap-3 mb-4">
+        <h1 className="text-xl font-bold">LCM Dashboard</h1>
+        <span
+          className={`px-2 py-0.5 rounded border text-xs ${
+            isAdmin ? 'bg-green-50 border-green-300 text-green-700' : 'bg-gray-100 border-gray-300 text-gray-600'
+          }`}
         >
-          Learn React
-        </a>
+          {isAdmin ? 'Admin' : 'Read-only'}
+        </span>
       </header>
+
+      {/* 기존 대시보드 본문 */}
+ <LCMDashboard isAdmin={isAdmin} />
     </div>
   );
 }
-
-export default App;

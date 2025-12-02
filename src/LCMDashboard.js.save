@@ -1,0 +1,50 @@
+import { useState } from "react";
+import "./App.css";
+
+const nodes = [
+  { id: "mcp",  title: "MCP Gateway",  status: "ERROR", color: "red"   },
+  { id: "cost", title: "Cost Monitor", status: "WARN",  color: "amber" },
+  { id: "pay",  title: "Payment Core", status: "OK",    color: "green" },
+];
+
+export default function LCMDashboard() {
+  const [modal, setModal] = useState(null);
+
+  const onNodeClick = (node) => {
+    const guide =
+      node.status === "ERROR"
+        ? "MCP 서버 재시작 / API 키 확인"
+        : node.status === "WARN"
+        ? "logs/cost.log 확인 / 캐시 TTL 늘리기"
+        : "OK – No action needed";
+    setModal({ title: node.title, guide });
+  };
+
+  const close = () => setModal(null);
+
+  return (
+    <div className="app">
+      <h1>LCM Status Dashboard</h1>
+
+      <div className="tree">
+        {nodes.map((node) => (
+          <div
+            key={node.id}
+            className={"node node-" + node.color}
+            onClick={() => onNodeClick(node)}
+          >
+            {node.title} ({node.status})
+          </div>
+        ))}
+      </div>
+
+      {modal && (
+        <div className="modal" onClick={close}>
+          <h2>{modal.title}</h2>
+          <p>{modal.guide}</p>
+          <button onClick={close}>닫기</button>
+        </div>
+      )}
+    </div>
+  );
+}
